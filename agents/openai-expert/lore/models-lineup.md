@@ -28,7 +28,8 @@ promotion until 2026-11-30. The other rows above were unchanged on 2026-11-09.
 - A request with more than 272K input tokens is billed entirely at the long-context column
   (2x input, 1.5x output) — the whole request, not only the tokens above 272K.
 - Cache writes: a 30-minute write costs 1.25x input; a 12-hour write costs 2.5x input. Codex
-  credits have no cache-write charge ([plans and pricing](plans-and-pricing.md)).
+  credits have no cache-write charge ([plans and pricing](plans-and-pricing.md)). TTL, refresh,
+  and retention rules: [API prompt caching](api-prompt-caching.md).
 - Batch and Flex are 50% off; Fast (named Priority until 2026-07-30) is 2x; Ultrafast is 6x and a
   `service_tier` only for Astra and 6.1 Sol. Web search: $10 per 1,000 calls. Data residency and
   FedRAMP: +10%.

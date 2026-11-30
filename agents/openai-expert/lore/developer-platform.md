@@ -30,6 +30,9 @@ are on each model page ([models lineup](models-lineup.md)).
   in with ChatGPT; eligible Plus and Pro users can let an app use their **ChatGPT plan** for AI
   requests (listed partners include Amp Code, Devin, Kilo Code, Hermes Agent). Commercial sign-in
   is a limited trial. The Codex app server can use such a token.
+- **Prompt caching** (checked 2026-11-30): `prompt_cache_retention` for older models,
+  `prompt_cache_options.ttl` (30m default, 12h) for GPT-5.6+. Detail:
+  [API prompt caching](api-prompt-caching.md).
 - **Docs MCP server**: `https://developers.openai.com/mcp` (read-only OpenAI docs).
 
 Sources: https://developers.openai.com/api/docs/guides/agents ;

@@ -94,6 +94,8 @@ Root-level topics:
   ChatGPT Chat. A remote MCP server is the only Lore component that could reach ChatGPT mobile chat.
 - [Developer platform](lore/developer-platform.md) — API, Agents API and SDK, Secure MCP Tunnel,
   Sign in with ChatGPT (pointers only).
+- [API prompt caching](lore/api-prompt-caching.md) — cache TTLs, refresh, and prices. GPT-5.6+
+  defaults to a 30-minute TTL, so keep-warm pings must come about every 25 minutes.
 - [Notes for agent-framework designers](lore/notes-for-agent-framework-designers.md) — OpenAI
   features with no direct Claude equivalent.
 - [Research method for OpenAI docs](lore/research-method-for-openai-docs.md) — blocked sites,

@@ -1,13 +1,13 @@
 ---
 lore: 1
 type: topic
-summary: "OpenAI questions to verify: MCP plan and surface support, desktop Lore, memory rollout, third-party reports, Codex SDK, Codex v2 waits, sibling discovery, app-server subagent queries. Dates per item."
+summary: "OpenAI questions to verify: MCP plan and surface support, desktop Lore, memory rollout, third-party reports, Codex SDK, Codex v2 waits, sibling discovery, app-server subagent queries, Codex cache TTL. Dates per item."
 parent: lore-context.md
 ---
 
 # Open verification items
 
-Items 1–7 date from 2026-10-14, and two research passes did not settle them. Items 8 to 11 have
+Items 1–7 date from 2026-10-14, and two research passes did not settle them. Items 8 to 12 have
 their own dates. When a question depends on one, check it first, in a browser or with a hands-on
 test. If I cannot check it, I say that it is unverified. The evidence for each item is in the linked topic. This list holds only the open
 question and how to settle it. When an item is settled, update the linked topic and remove the
@@ -81,6 +81,12 @@ item here.
     Evidence: [Codex session logs and resume](codex-session-logs-and-resume.md), "Subagent
     records". Settle: start an app server with the opt-in on a finished hub run that used
     `fork_turns: "all"` and a grandchild, call both methods, and compare with the rollout files.
+12. **Codex prompt-cache TTL with a ChatGPT login** (added 2026-11-30). Does Codex signed in with
+    ChatGPT follow the API default cache TTL (30 minutes for GPT-5.6 and later, so for the GPT-6.x
+    models that Codex runs)? The API prompt-caching guide does not say. Evidence:
+    [API prompt caching](api-prompt-caching.md). Settle: search the Codex docs and the
+    [Codex repository](https://github.com/openai/codex) for cache TTL settings, or measure cached
+    tokens after idle gaps of about 25 and 35 minutes in a real Codex session.
 
 ## Tell lore-architect when asked
 
