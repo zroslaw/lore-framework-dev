@@ -361,7 +361,7 @@ See `spawn-teammate-feature.md` for full beta graduation question list.
 
 ## Workspace & Environment
 
-### Shared workspace skills in `.agents/skills` — postponed (2026-09-08)
+### Shared workspace skills in `.agents/skills` — postponed (2026-09-08; updated 2026-12-07)
 
 User decision: revisit later; exclude from the current `lr:check` implementation scope.
 A colleague reported that Pi and OMP did not discover the current workspace skills and
@@ -382,6 +382,15 @@ Discovery alone is insufficient: generated shortcuts currently depend on an inst
 Verify discovery and actual boot before retiring old copies; account for duplicate names,
 repo-root discovery boundaries, migration, and the registration/check/publish paths.
 Shared workspace shortcuts do not replace engine-specific plugin packaging.
+
+**Update (2026-12-07, Antigravity):** Google Antigravity (`agy`) also discovers workspace
+skills from `<workspace>/.agents/skills/<name>/SKILL.md` (requiring YAML `name` and
+`description` frontmatter) and does not discover `.codex/skills/` or `.claude/commands/`.
+User requested considering `.agents/skills/` as the default industry-standard location for
+workspace skills in future improvements. Note from manual setup: `lore-framework/skills/boot/SKILL.md`
+currently omits `name:` in frontmatter and computes `<framework-root>` as two levels up from
+`SKILL.md`, which breaks if copied into `.agents/skills/lr-boot/SKILL.md` without an explicit
+framework path.
 
 ### Workspace Lifecycle Redesign (designed 2026-08-09, not yet implemented)
 
