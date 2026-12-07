@@ -116,7 +116,11 @@ Engine-specific operational knowledge has one hub topic per engine:
 entry points for install/update, invocation, subagents, memory file, MCP/plugin loading, sandbox,
 boot cost and harness caveats; keep atomic findings there. **MCP chat** is a fourth shipped surface
 (`docs/engines/mcp.md`): reflect and merge run inline; the server stores no reflections; `finalize`
-alone publishes — see `mcp-engine-inline-finalize.md`. **Engine product facts** (features,
+alone publishes — see `mcp-engine-inline-finalize.md`. **Antigravity / `.agents/` (planned):** user
+directed targeting `.agents/skills/` as the default workspace skills location and making
+`lore-framework` natively compatible with `.agents/` concepts; currently bridged via
+`.agents/skills.json` → `lore-framework/.cursor-skills`, with no Antigravity engine profile yet
+([antigravity-agents-compatibility.md](lore/antigravity-agents-compatibility.md)). **Engine product facts** (features,
 surfaces, plans, CLI changes) belong to `claude-expert`, `openai-expert` and `cursor-expert` in this
 repo — consult them; their findings arrive graded *read the docs*, so probe before one changes a
 profile. At least one Claude Code host flavor

@@ -1,3 +1,10 @@
+---
+lore: 1
+type: topic
+summary: "Canonical unranked backlog of deferred framework improvements, open questions, and archived ship closures."
+parent: lore-context.md
+---
+
 Running backlog of framework-level improvements, deferred items, and open questions. Maintained by the lore-architect. Check and add to this as design conversations close without shipping everything, or as real-world usage surfaces gaps.
 
 **Structure (since 2026-07-19):** items are grouped under top-level **categories** (`##`), each holding the topical sections (`###`) that used to be flat. Categories: Major Directions · Session Lifecycle & Durability · Knowledge Quality & Curation · Multi-Agent Collaboration · Workspace & Environment · Framework Upkeep, Distribution & Docs · Ship Closures (archive). Each item has a one-line what + why + rough trigger or status. Promote an item into its own lore topic (and its own design draft in `workdir/`) when it becomes active.
@@ -383,14 +390,20 @@ Verify discovery and actual boot before retiring old copies; account for duplica
 repo-root discovery boundaries, migration, and the registration/check/publish paths.
 Shared workspace shortcuts do not replace engine-specific plugin packaging.
 
-**Update (2026-12-07, Antigravity):** Google Antigravity (`agy`) also discovers workspace
-skills from `<workspace>/.agents/skills/<name>/SKILL.md` (requiring YAML `name` and
-`description` frontmatter) and does not discover `.codex/skills/` or `.claude/commands/`.
-User requested considering `.agents/skills/` as the default industry-standard location for
-workspace skills in future improvements. Note from manual setup: `lore-framework/skills/boot/SKILL.md`
-currently omits `name:` in frontmatter and computes `<framework-root>` as two levels up from
-`SKILL.md`, which breaks if copied into `.agents/skills/lr-boot/SKILL.md` without an explicit
-framework path.
+**Update (2026-12-07, Antigravity):** Google Antigravity (`agy`) discovers workspace skills from
+`<workspace>/.agents/skills/<name>/SKILL.md` (requiring YAML `name` matching the directory plus
+`description`) and `.agents/skills.json` (`entries: [{ path }]`), and does not scan `.codex/skills/`
+or `.claude/commands/`. User decided to treat `.agents/skills/` as the default, industry-standard
+location for workspace skills in future improvements and to plan native `.agents/` compatibility in
+`lore-framework`. Temporary workspace bridge in `agent-workspace`: `.agents/skills.json` pointing to
+`lore-framework/.cursor-skills` (whose `lr-*/SKILL.md` files already carry `name: lr-*` and resolve
+`<framework-root>` cleanly in place). Remaining native gaps: `lore-framework/skills/*/SKILL.md` omits
+`name:` and `skills/boot/SKILL.md` computes `<framework-root>` two levels up (breaks if copied into
+`.agents/skills/lr-boot/`); Antigravity plugins under `.agents/plugins/<name>/` require a root
+`plugin.json` while `lore-framework` ships only engine-specific plugin manifests and uses
+`${CLAUDE_PLUGIN_ROOT}` in `.mcp.json`; and `docs/engines/` has no Antigravity profile yet (`lr-core
+preflight` falls back to `claude` with `confidence: assumed`). See
+[antigravity-agents-compatibility.md](antigravity-agents-compatibility.md).
 
 ### Workspace Lifecycle Redesign (designed 2026-08-09, not yet implemented)
 
