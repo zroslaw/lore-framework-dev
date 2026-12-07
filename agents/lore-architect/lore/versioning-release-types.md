@@ -23,7 +23,7 @@ Starting with v3, framework version bumps can carry two kinds of artifacts:
 
 Two distinct, complementary mechanisms make the platform pick up a cache-affecting release — orthogonal to both the migration-vs-release-notes axis and the cache-affecting flag:
 
-1. **Plugin manifest version bump (v14+; four version-bearing manifests since v25)** — set `version` to `1.<VERSION>.0` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (lr entry), `.cursor-plugin/plugin.json`, and `.codex-plugin/plugin.json`. Claude manifests are the original cache-detection lever; Cursor is consistency/visibility hygiene; Codex is the version read by native installs. `.agents/plugins/marketplace.json` has no per-plugin version and is not part of the check. See `plugin-manifest-versioning.md`.
+1. **Plugin manifest version bump (v14+; five version-bearing manifests since v48)** — set `version` to `1.<VERSION>.0` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (lr entry), `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. Claude manifests are the original cache-detection lever; Cursor is consistency/visibility hygiene; Codex and Antigravity are read by native installs. `.agents/plugins/marketplace.json` has no per-plugin version and is not part of the check. See `plugin-manifest-versioning.md`.
 2. **Clear Plugin Cache footer (v12+)** — the manual belt-and-suspenders fallback in the release notes. See `cache-clear-footer-convention.md`.
 
 Every cache-affecting release should now do BOTH: bump the manifest AND carry the footer. (Open question: whether a manifest bump alone auto-invalidates the cache, which would make the footer optional — tracked in `framework-improvements-backlog.md`.)
@@ -36,7 +36,7 @@ Entries live in three child topics, oldest to newest — append every new versio
 
 - [versioning-history-v01-v20.md](versioning-history-v01-v20.md) — v1–v20.
 - [versioning-history-v21-v36.md](versioning-history-v21-v36.md) — v21–v36.
-- [versioning-history-v37-v47.md](versioning-history-v37-v47.md) — v37–v47; **v47 is the latest recorded**.
+- [versioning-history-v37-v47.md](versioning-history-v37-v47.md) — v37–v47 (plus **v48, latest recorded**).
 
 ## Backfill discipline
 

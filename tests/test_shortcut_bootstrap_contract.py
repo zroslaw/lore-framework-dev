@@ -42,6 +42,7 @@ class ShortcutBootstrapContractTests(unittest.TestCase):
             "docs/engines/claude.md": "installed `/lr:boot` skill",
             "docs/engines/cursor.md": "installed `/lr-boot` skill",
             "docs/engines/codex.md": "installed `lr:boot` skill",
+            "docs/engines/antigravity.md": "installed `lr:boot` skill",
         }
         for path, skill_name in expected.items():
             content = read(path)
@@ -65,7 +66,7 @@ class ShortcutBootstrapContractTests(unittest.TestCase):
         adjacent example would satisfy the positive assertion alone.
         """
         for path in ("docs/engines/claude.md", "docs/engines/cursor.md",
-                     "docs/engines/codex.md"):
+                     "docs/engines/codex.md", "docs/engines/antigravity.md"):
             content = read(path)
             marker = "## Registered shortcut bootstrap"
             section = content.split(marker, 1)[1]
@@ -113,7 +114,7 @@ class ShortcutBootstrapContractTests(unittest.TestCase):
         and both of those break quietly.
         """
         for path in ("docs/engines/claude.md", "docs/engines/cursor.md",
-                     "docs/engines/codex.md"):
+                     "docs/engines/codex.md", "docs/engines/antigravity.md"):
             content = read(path)
             marker = "## Registered shortcut bootstrap"
             section = content.split(marker, 1)[1]

@@ -96,7 +96,7 @@ def base_data(**overrides):
             "claude_md": {"present": True, "import_stub": True,
                           "payload_in_claude_md": False},
         },
-        "shortcuts": {"claude": [], "codex": [], "cursor": [], "codex_home": []},
+        "shortcuts": {"claude": [], "codex": [], "cursor": [], "antigravity": [], "codex_home": []},
         "agents": [],
         "agents_by_repo": {},
         "worktrees": [],
@@ -112,7 +112,8 @@ class TestManagedPaths(unittest.TestCase):
     def test_all_three_engines_shortcuts_are_managed(self):
         for pattern in (".claude/commands/lr-*-agent.md",
                         ".codex/skills/lr-*-agent/SKILL.md",
-                        ".cursor/skills/lr-*-agent/SKILL.md"):
+                        ".cursor/skills/lr-*-agent/SKILL.md",
+                        ".agents/skills/lr-*-agent/SKILL.md"):
             self.assertIn(pattern, ws.MANAGED_PATHS)
 
     def test_home_codex_path_is_not_managed(self):
@@ -167,7 +168,7 @@ class TestShortcutInventory(unittest.TestCase):
     def test_missing_directories_are_empty_not_an_error(self):
         inv = ws.shortcut_inventory(self.workspace)
         self.assertEqual(inv, {"claude": [], "codex": [], "cursor": [],
-                               "codex_home": []})
+                               "antigravity": [], "codex_home": []})
 
     def test_shortcut_targets_cover_every_supported_location(self):
         write(os.path.join(self.workspace, ".claude", "commands",
@@ -176,11 +177,14 @@ class TestShortcutInventory(unittest.TestCase):
                              "beta", "/x/beta")
         write_codex_shortcut(os.path.join(self.workspace, ".cursor", "skills"),
                              "gamma", "/x/gamma")
+        write_codex_shortcut(os.path.join(self.workspace, ".agents", "skills"),
+                             "epsilon", "/x/epsilon")
         write_codex_shortcut(os.path.join(self.home, ".codex", "skills"),
                              "delta", "/x/delta")
         self.assertEqual(ws.shortcut_targets(self.workspace), {
             os.path.realpath("/x/alpha"), os.path.realpath("/x/beta"),
-            os.path.realpath("/x/gamma"), os.path.realpath("/x/delta"),
+            os.path.realpath("/x/gamma"), os.path.realpath("/x/epsilon"),
+            os.path.realpath("/x/delta"),
         })
 
     def test_shortcut_target_ignores_a_file_without_boot_target(self):
@@ -237,7 +241,7 @@ class TestS15LegacyCodexShortcuts(unittest.TestCase):
     def test_fires_for_a_workspace_agent_with_a_home_shortcut(self):
         data = base_data(agents=["alpha"],
                          shortcuts={"claude": [], "codex": [], "cursor": [],
-                                    "codex_home": ["alpha"]})
+                                    "antigravity": [], "codex_home": ["alpha"]})
         f = findings_by_id(ws.build_findings(data))
         self.assertIn("S15", f)
         self.assertEqual(f["S15"]["severity"], "info")
@@ -247,7 +251,7 @@ class TestS15LegacyCodexShortcuts(unittest.TestCase):
     def test_reports_duplicates_separately(self):
         data = base_data(agents=["alpha", "beta"],
                          shortcuts={"claude": [], "codex": ["alpha"], "cursor": [],
-                                    "codex_home": ["alpha", "beta"]})
+                                    "antigravity": [], "codex_home": ["alpha", "beta"]})
         f = findings_by_id(ws.build_findings(data))
         self.assertEqual(f["S15"]["data"]["agents"], ["alpha", "beta"])
         self.assertEqual(f["S15"]["data"]["also_workspace_local"], ["alpha"])
@@ -257,22 +261,22 @@ class TestS15LegacyCodexShortcuts(unittest.TestCase):
         # workspace's shortcut, and telling this user to relocate it is wrong.
         data = base_data(agents=["alpha"],
                          shortcuts={"claude": [], "codex": ["alpha"], "cursor": [],
-                                    "codex_home": ["somebody-elses-agent"]})
+                                    "antigravity": [], "codex_home": ["somebody-elses-agent"]})
         self.assertNotIn("S15", findings_by_id(ws.build_findings(data)))
 
     def test_silent_once_relocated(self):
         data = base_data(agents=["alpha"],
                          shortcuts={"claude": [], "codex": ["alpha"], "cursor": [],
-                                    "codex_home": []})
+                                    "antigravity": [], "codex_home": []})
         self.assertNotIn("S15", findings_by_id(ws.build_findings(data)))
 
     def test_not_gated_on_the_running_engine(self):
         # The remedy is a workspace-local write, correct from any engine — and a
         # mixed-engine team benefits from the Claude session noticing.
-        for engine in ("claude", "codex", "cursor", "unknown"):
+        for engine in ("claude", "codex", "cursor", "antigravity", "unknown"):
             data = base_data(engine=engine, agents=["alpha"],
                              shortcuts={"claude": [], "codex": [], "cursor": [],
-                                        "codex_home": ["alpha"]})
+                                        "antigravity": [], "codex_home": ["alpha"]})
             self.assertIn("S15", findings_by_id(ws.build_findings(data)), engine)
 
     def test_s11_counts_a_home_shortcut_as_registered(self):
@@ -280,7 +284,7 @@ class TestS15LegacyCodexShortcuts(unittest.TestCase):
         # false. S15 is the finding that owns this state, not S11.
         data = base_data(agents=["alpha"],
                          shortcuts={"claude": [], "codex": [], "cursor": [],
-                                    "codex_home": ["alpha"]})
+                                    "antigravity": [], "codex_home": ["alpha"]})
         f = findings_by_id(ws.build_findings(data))
         self.assertNotIn("S11", f)
         self.assertIn("S15", f)

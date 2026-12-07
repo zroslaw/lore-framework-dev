@@ -116,11 +116,9 @@ Engine-specific operational knowledge has one hub topic per engine:
 entry points for install/update, invocation, subagents, memory file, MCP/plugin loading, sandbox,
 boot cost and harness caveats; keep atomic findings there. **MCP chat** is a fourth shipped surface
 (`docs/engines/mcp.md`): reflect and merge run inline; the server stores no reflections; `finalize`
-alone publishes — see `mcp-engine-inline-finalize.md`. **Antigravity / `.agents/` (planned):** user
-directed targeting `.agents/skills/` as the default workspace skills location and making
-`lore-framework` natively compatible with `.agents/` concepts; currently bridged via
-`.agents/skills.json` → `lore-framework/.cursor-skills`, with no Antigravity engine profile yet
-([antigravity-agents-compatibility.md](lore/antigravity-agents-compatibility.md)). **Engine product facts** (features,
+alone publishes — see `mcp-engine-inline-finalize.md`. **Antigravity (shipped v48):** `docs/engines/antigravity.md`,
+`.antigravity-plugin/plugin.json`, `mcp_config.json` (`${PLUGIN_ROOT}`), `name:` skill frontmatter, and
+`.agents/skills/lr-*-agent/SKILL.md` workspace shortcuts ([antigravity-agents-compatibility.md](lore/antigravity-agents-compatibility.md)). **Engine product facts** (features,
 surfaces, plans, CLI changes) belong to `claude-expert`, `openai-expert` and `cursor-expert` in this
 repo — consult them; their findings arrive graded *read the docs*, so probe before one changes a
 profile. At least one Claude Code host flavor
@@ -246,10 +244,10 @@ Shared-lore publication is a separate unshipped direction
 `lore-framework/VERSION` is the single source of truth — **establish the current version from the
 repo at the start of any framework-work session, never from this file**: `cat VERSION`,
 `git log --oneline -5`, `git tag --list 'lr--v1.4*'`, then confirm the tag is at HEAD. Last known
-here: **v47** (`lr--v1.47.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
+here: **v48** (`lr--v1.48.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
 summary is a stale read waiting to happen, on disk or in a loaded context
 (`lore-context-shape-discipline.md`). Each agent repo stamps the version in its
-`lore-repo.md`, and four version-bearing plugin manifests mirror `1.<VERSION>.0` (a `/lr:check`
+`lore-repo.md`, and five version-bearing plugin manifests mirror `1.<VERSION>.0` (a `/lr:check`
 plugin-layer finding; the old numbered check #19).
 A version is either **migration**, **release-notes-only**, or both, and independently
 **cache-affecting** or not — orthogonal axes, both recorded at every ship.
@@ -368,9 +366,9 @@ Recurring funnel bug: fresh-start framing leaves the **team-join path** invisibl
   of the design live in the anchor: `lore-beings-design.md`; see also
   `agent-being-consciousness-substrate-split.md`, `kill-tree-enumerate-before-signal-ordering.md`,
   `lore-beings-mvp-takeover-review.md`, `autonomous-agents-vision.md`, `wait-primitive-feature.md`.
-- **Multi-engine portability (Codex, Cursor)** — **shipped, not in flight.** All three engines are
-  Tier-1 on one shared agent repo; Claude Code is the reference path and others override only at the
-  **5 adapter bindings** (`docs/engines/`). One repo carries both skill namespaces, synced by
+- **Multi-engine portability (Codex, Cursor, Antigravity)** — **shipped, not in flight.** Four CLI/IDE
+  engines share one agent repo; Claude Code is the reference path and others override only at the
+  **5 adapter bindings** (`docs/engines/`). One repo carries shared skill namespaces, synced by
   `scripts/sync-cursor-skills` (**python3 despite the missing extension**) and checked by
   `/lr:check`. Standing facts: **trust rollout/tool-call logs, not model self-report**; Codex's
   default sandbox blocks `.git` writes and network; **model–engine fit beats model tier**. Anchor:

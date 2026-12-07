@@ -68,7 +68,8 @@ class CheckTests(unittest.TestCase):
             text = body + '\n'
         else:
             base = Path.home() if home else self.ws
-            path = base / ('.%s/skills/lr-%s-agent/SKILL.md' % (engine, name))
+            folder = 'agents' if engine == 'antigravity' else '.' + engine
+            path = base / ('%s/skills/lr-%s-agent/SKILL.md' % ('.' + folder if not folder.startswith('.') else folder, name))
             text = '---\nname: lr-%s-agent\ndescription: Test\n' % name
             if engine == 'cursor': text += 'disable-model-invocation: true\npaths:\n  - "agents/**"\n'
             text += '---\n\n' + body + '\n'
@@ -103,7 +104,7 @@ class CheckTests(unittest.TestCase):
 
     def test_exact_normalized_and_different_shortcut_names(self):
         agent = self.agent()
-        for engine in ('codex', 'cursor', 'claude'):
+        for engine in ('codex', 'cursor', 'claude', 'antigravity'):
             self.shortcut(agent, engine)
         findings, warnings = [], []
         check_shortcuts(str(self.ws), str(FRAMEWORK), findings, warnings)
@@ -111,7 +112,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(warnings, [])
         put(agent / 'role.md', '---\ndescription: Another\n---\n# Different Name\n')
         check_shortcuts(str(self.ws), str(FRAMEWORK), findings, warnings)
-        self.assertEqual(len([f for f in findings if f['id'] == 'R15']), 3)
+        self.assertEqual(len([f for f in findings if f['id'] == 'R15']), 4)
 
     def test_home_absolute_target_valid_foreign_ignored(self):
         agent = self.agent()
@@ -282,9 +283,13 @@ class CheckTests(unittest.TestCase):
         _, rows, _ = scan_plugin(str(copy), 'codex', True, str(Path.home()))
         self.assertNotIn('P4', [f['id'] for f in rows])
         put(copy / '.cursor-plugin/plugin.json', '{"version":"1.0.0"}')
+        put(copy / '.antigravity-plugin/plugin.json', '{"version":"1.0.0"}')
         (copy / '.cursor-skills/lr-boot/SKILL.md').unlink()
         put(copy / 'migrations/999.md', '## Write Paths\n```\ninvalid prose here\n```')
         _, rows, _ = scan_plugin(str(copy), 'codex', True, str(Path.home()))
+        p4_paths = {f['data']['path'] for f in rows if f['id'] == 'P4'}
+        self.assertIn('.cursor-plugin/plugin.json', p4_paths)
+        self.assertIn('.antigravity-plugin/plugin.json', p4_paths)
         self.assertTrue({'P4','P6','P7'}.issubset({f['id'] for f in rows}))
 
     def test_clone_and_root_pull_record_success(self):
@@ -397,7 +402,7 @@ class CheckTests(unittest.TestCase):
 
     def test_dangling_shortcuts_without_remaining_repos(self):
         agent = self.agent()
-        shortcuts = [self.shortcut(agent, engine) for engine in ('claude', 'codex', 'cursor')]
+        shortcuts = [self.shortcut(agent, engine) for engine in ('claude', 'codex', 'cursor', 'antigravity')]
         shutil.rmtree(agent.parents[1])
         for scope in ('all', 'repos'):
             with self.subTest(scope=scope):

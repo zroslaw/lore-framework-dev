@@ -892,6 +892,8 @@ class TestEngineDetection(unittest.TestCase):
         root = FRAMEWORK_DIR
         saved_walk = mod.preflight._walk_ancestors
         saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
         try:
             # An explicit override outranks everything.
             self.assertEqual(
@@ -899,6 +901,8 @@ class TestEngineDetection(unittest.TestCase):
 
             mod.preflight._walk_ancestors = lambda: iter(())
             os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
 
             # Containment: the tree lives inside an engine's plugin store.
             for home, expected in mod.ENGINE_HOME_DIRS:
@@ -932,6 +936,10 @@ class TestEngineDetection(unittest.TestCase):
             os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
             if saved_env is not None:
                 os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+            if saved_agy is not None:
+                os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+            if saved_agy_cid is not None:
+                os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
 
     def test_another_engine_being_installed_is_never_a_signal(self):
         """The regression this replaced.
@@ -944,9 +952,13 @@ class TestEngineDetection(unittest.TestCase):
         mod = self.mod
         saved_walk = mod.preflight._walk_ancestors
         saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
         try:
             mod.preflight._walk_ancestors = lambda: iter(())
             os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
             with tempfile.TemporaryDirectory() as home:
                 # Every engine's home dir exists; the framework is in none of them.
                 for name in (".codex", ".cursor", ".claude"):
@@ -965,6 +977,10 @@ class TestEngineDetection(unittest.TestCase):
             mod.preflight._walk_ancestors = saved_walk
             if saved_env is not None:
                 os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+            if saved_agy is not None:
+                os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+            if saved_agy_cid is not None:
+                os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
 
     def test_containment_sees_through_a_symlinked_plugin_dir(self):
         """Cursor's local plugin surface is a symlink to an arbitrary checkout.
@@ -976,6 +992,8 @@ class TestEngineDetection(unittest.TestCase):
         mod = self.mod
         saved_walk = mod.preflight._walk_ancestors
         saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
         with tempfile.TemporaryDirectory() as tmp:
             home = os.path.join(tmp, "home")
             checkout = os.path.join(tmp, "checkouts", "lore-framework")
@@ -988,6 +1006,8 @@ class TestEngineDetection(unittest.TestCase):
             try:
                 mod.preflight._walk_ancestors = lambda: iter(())
                 os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+                os.environ.pop("ANTIGRAVITY_AGENT", None)
+                os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
                 os.environ["HOME"] = home
                 through_link = mod.detect_engine(link)
                 # The same tree reached by its real path is NOT under ~/.cursor,
@@ -999,6 +1019,10 @@ class TestEngineDetection(unittest.TestCase):
                     os.environ["HOME"] = real_home
                 if saved_env is not None:
                     os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+                if saved_agy is not None:
+                    os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+                if saved_agy_cid is not None:
+                    os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
 
         self.assertEqual((through_link["name"], through_link["signal"]),
                          ("cursor", "containment"))
@@ -1016,8 +1040,12 @@ class TestEngineDetection(unittest.TestCase):
         mod = self.mod
         saved_walk = mod.preflight._walk_ancestors
         saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
         try:
             os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
 
             mod.preflight._walk_ancestors = lambda: iter(())
             blocked = mod.detect_engine("/nowhere/lore-framework")
@@ -1028,6 +1056,10 @@ class TestEngineDetection(unittest.TestCase):
             mod.preflight._walk_ancestors = saved_walk
             if saved_env is not None:
                 os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+            if saved_agy is not None:
+                os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+            if saved_agy_cid is not None:
+                os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
 
         for result in (blocked, readable):
             self.assertEqual(result["confidence"], "assumed")
@@ -1045,9 +1077,13 @@ class TestEngineDetection(unittest.TestCase):
         mod = self.mod
         saved_walk = mod.preflight._walk_ancestors
         saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
         try:
             mod.preflight._walk_ancestors = lambda: iter(())
             os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
             args = mod.build_parser().parse_args([
                 "preflight",
                 "--agent-dir", os.path.dirname(os.path.abspath(__file__)),
@@ -1058,6 +1094,10 @@ class TestEngineDetection(unittest.TestCase):
             mod.preflight._walk_ancestors = saved_walk
             if saved_env is not None:
                 os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+            if saved_agy is not None:
+                os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+            if saved_agy_cid is not None:
+                os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
 
         self.assertEqual(res.data["engine"]["confidence"], "assumed")
         self.assertTrue(any("--engine" in w for w in res.warnings), res.warnings)
@@ -1070,6 +1110,64 @@ class TestEngineDetection(unittest.TestCase):
         engine = payload["data"]["engine"]
         self.assertEqual(engine["name"], "cursor")
         self.assertTrue(engine["profile"].endswith("docs/engines/cursor.md"), engine)
+        self.assertTrue(os.path.isfile(engine["profile"]), engine["profile"])
+
+    def test_antigravity_detection_and_ancestry_precedence(self):
+        mod = self.mod
+        saved_walk = mod.preflight._walk_ancestors
+        saved_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+        saved_agy = os.environ.get("ANTIGRAVITY_AGENT")
+        saved_agy_cid = os.environ.get("ANTIGRAVITY_CONVERSATION_ID")
+        try:
+            os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
+
+            mod.preflight._walk_ancestors = lambda: iter([(99, "agy --dangerously-skip-permissions")])
+            r_anc = mod.detect_engine("/nowhere/lore-framework")
+            self.assertEqual((r_anc["name"], r_anc["signal"], r_anc["confidence"]),
+                             ("antigravity", "ancestry", "confident"))
+
+            mod.preflight._walk_ancestors = lambda: iter(())
+            os.environ["ANTIGRAVITY_AGENT"] = "1"
+            r_env = mod.detect_engine("/nowhere/lore-framework")
+            self.assertEqual((r_env["name"], r_env["signal"], r_env["confidence"]),
+                             ("antigravity", "env", "confident"))
+
+            # Ancestry wins over ANTIGRAVITY_AGENT when a child engine runs in agy.
+            mod.preflight._walk_ancestors = lambda: iter([(55, "claude --print")])
+            r_child = mod.detect_engine("/nowhere/lore-framework")
+            self.assertEqual((r_child["name"], r_child["signal"]), ("claude", "ancestry"))
+
+            # False/0 does not trigger antigravity.
+            mod.preflight._walk_ancestors = lambda: iter(())
+            os.environ["ANTIGRAVITY_AGENT"] = "0"
+            r_false = mod.detect_engine("/nowhere/lore-framework")
+            self.assertEqual((r_false["name"], r_false["confidence"]), ("claude", "assumed"))
+
+            # Conversation ID triggers antigravity.
+            os.environ["ANTIGRAVITY_CONVERSATION_ID"] = "conv-123"
+            r_cid = mod.detect_engine("/nowhere/lore-framework")
+            self.assertEqual((r_cid["name"], r_cid["signal"]), ("antigravity", "env"))
+        finally:
+            mod.preflight._walk_ancestors = saved_walk
+            os.environ.pop("CLAUDE_PLUGIN_ROOT", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            os.environ.pop("ANTIGRAVITY_CONVERSATION_ID", None)
+            if saved_env is not None:
+                os.environ["CLAUDE_PLUGIN_ROOT"] = saved_env
+            if saved_agy is not None:
+                os.environ["ANTIGRAVITY_AGENT"] = saved_agy
+            if saved_agy_cid is not None:
+                os.environ["ANTIGRAVITY_CONVERSATION_ID"] = saved_agy_cid
+
+        code, payload, raw = run_core(
+            "preflight", "--agent-dir", os.path.dirname(os.path.abspath(__file__)),
+            "--no-pull", "--engine", "antigravity")
+        self.assertEqual(code, 0, raw)
+        engine = payload["data"]["engine"]
+        self.assertEqual(engine["name"], "antigravity")
+        self.assertTrue(engine["profile"].endswith("docs/engines/antigravity.md"), engine)
         self.assertTrue(os.path.isfile(engine["profile"]), engine["profile"])
 
 
