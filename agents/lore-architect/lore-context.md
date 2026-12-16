@@ -116,7 +116,7 @@ Engine-specific operational knowledge has one hub topic per engine:
 entry points for install/update, invocation, subagents, memory file, MCP/plugin loading, sandbox,
 boot cost and harness caveats; keep atomic findings there. **MCP chat** is a fourth shipped surface
 (`docs/engines/mcp.md`): reflect and merge run inline; the server stores no reflections; `finalize`
-alone publishes — see `mcp-engine-inline-finalize.md`. **Antigravity (shipped v48):** `docs/engines/antigravity.md`,
+alone publishes — see `mcp-engine-inline-finalize.md`. **Open promise:** v49 session-identity block for Lore Platform story 0024 (`platform-request-0024-session-identity-v49.md`). **Antigravity (shipped v48):** `docs/engines/antigravity.md`,
 `.antigravity-plugin/plugin.json`, `mcp_config.json` (`${PLUGIN_ROOT}`), `name:` skill frontmatter, and
 `.agents/skills/lr-*-agent/SKILL.md` workspace shortcuts ([antigravity-agents-compatibility.md](lore/antigravity-agents-compatibility.md)). **Engine product facts** (features,
 surfaces, plans, CLI changes) belong to `claude-expert`, `openai-expert` and `cursor-expert` in this
