@@ -116,7 +116,7 @@ Engine-specific operational knowledge has one hub topic per engine:
 entry points for install/update, invocation, subagents, memory file, MCP/plugin loading, sandbox,
 boot cost and harness caveats; keep atomic findings there. **MCP chat** is a fourth shipped surface
 (`docs/engines/mcp.md`): reflect and merge run inline; the server stores no reflections; `finalize`
-alone publishes — see `mcp-engine-inline-finalize.md`. **Open promise:** v49 session-identity block for Lore Platform story 0024 (`platform-request-0024-session-identity-v49.md`). **Antigravity (shipped v48):** `docs/engines/antigravity.md`,
+alone publishes — see `mcp-engine-inline-finalize.md`. Since v49 the host summary has an open `session:` map for the program that runs sessions; platform request 2 stays open (`platform-request-0024-session-identity-v49.md`). **Antigravity (shipped v48):** `docs/engines/antigravity.md`,
 `.antigravity-plugin/plugin.json`, `mcp_config.json` (`${PLUGIN_ROOT}`), `name:` skill frontmatter, and
 `.agents/skills/lr-*-agent/SKILL.md` workspace shortcuts ([antigravity-agents-compatibility.md](lore/antigravity-agents-compatibility.md)). **Engine product facts** (features,
 surfaces, plans, CLI changes) belong to `claude-expert`, `openai-expert` and `cursor-expert` in this
@@ -206,7 +206,7 @@ the technical facts its copy rests on (`public-communication-ownership.md`).
 
 **`/lr:takeover` (BETA)** converts engine-native session logs into a markdown digest so a session on
 any engine can continue interrupted work (`takeover-feature.md`, `cursor-takeover-batch-pairing.md`,
-`engine-session-log-formats.md`).
+`engine-session-log-formats.md`). It does not see Cursor CLI sessions that report as `grok` (backlog § Takeover).
 
 ## Finalization
 
@@ -244,7 +244,7 @@ Shared-lore publication is a separate unshipped direction
 `lore-framework/VERSION` is the single source of truth — **establish the current version from the
 repo at the start of any framework-work session, never from this file**: `cat VERSION`,
 `git log --oneline -5`, `git tag --list 'lr--v1.4*'`, then confirm the tag is at HEAD. Last known
-here: **v48** (`lr--v1.48.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
+here: **v49** (`lr--v1.49.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
 summary is a stale read waiting to happen, on disk or in a loaded context
 (`lore-context-shape-discipline.md`). Each agent repo stamps the version in its
 `lore-repo.md`, and five version-bearing plugin manifests mirror `1.<VERSION>.0` (a `/lr:check`
@@ -283,7 +283,7 @@ permanent failure in the system, which v46's `workspace-sync` now repairs but no
 How I work at version ships and high-stakes lore edits; each rule's body lives in its own topic.
 
 - **On VERSION bumps:** backfill `versioning-release-types.md`, add the cache-clear footer if
-  cache-affecting, bump all four manifests to `1.<VERSION>.0`, promote any newly-named principle to
+  cache-affecting, bump all five manifests to `1.<VERSION>.0`, promote any newly-named principle to
   its own topic. Full curation disciplines: `role.md`.
 - **Gates, review and ship records** — cheapest-first gates (deterministic tests → `/lr:check` → dogfood → lifecycle suite and TriLens only on request); every gate is named *passed*, *waived* or *did not run* in the release notes before lore; a gate result belongs to one artifact state; a gate is never a model self-report; a failure list is a hypothesis until the transcripts are read. Hub: `gates-and-review-discipline.md`.
 - **Executable prose and design checks** — when a procedure doesn't execute, change structure, not wording (required literal output, the terminal step, location, copy-vs-compute); decide where the guardrail lives; design-time checks on guards, intervals and optional steps. Hub: `executable-prose-and-design-checks.md`.

@@ -36,7 +36,7 @@ Entries live in three child topics, oldest to newest — append every new versio
 
 - [versioning-history-v01-v20.md](versioning-history-v01-v20.md) — v1–v20.
 - [versioning-history-v21-v36.md](versioning-history-v21-v36.md) — v21–v36.
-- [versioning-history-v37-v47.md](versioning-history-v37-v47.md) — v37–v47 (plus **v48, latest recorded**).
+- [versioning-history-v37-v47.md](versioning-history-v37-v47.md) — v37 and later (**v49 is the latest recorded**).
 
 ## Backfill discipline
 

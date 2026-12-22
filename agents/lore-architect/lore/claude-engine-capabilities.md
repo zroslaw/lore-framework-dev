@@ -23,6 +23,9 @@ are written in Claude terms first, and other engines override only the binding p
   `marketplace add` + `plugin install` as a refresh path is at best unspecified, at worst a silent
   no-op — exactly the failure a refresh section exists to prevent (fixed in INSTALL-CLAUDE.md,
   commit `84948e8`).
+  **On this Mac (2026-12-22)** `marketplace update lore-framework` fails, because the marketplace
+  directory is a symlink to the workspace checkout. `claude plugin update lr@lore-framework`, run for
+  each install scope, works.
 - **Invocation surface** — plugin skills appear as `/lr:<skill>`; per-agent shortcuts are generated
   into `.claude/commands/lr-<agent>-agent.md`.
 - **Subagent model** — the shared procedure docs' default fan-out language describes Claude's

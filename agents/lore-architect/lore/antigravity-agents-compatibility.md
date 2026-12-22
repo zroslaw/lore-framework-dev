@@ -37,3 +37,8 @@ All initial native compatibility gaps were closed in `lore-framework` v48 (`1.48
 - [docs-engines-convention.md](docs-engines-convention.md) — engine-profile adapter convention
 - [engine-marketplace-readiness.md](engine-marketplace-readiness.md) — per-engine packaging and manifests
 - [codex-shortcuts-are-workspace-local.md](codex-shortcuts-are-workspace-local.md) — prior `.agents/skills/` note for Codex
+
+## Release refresh on this Mac (2026-12-22)
+
+The Antigravity install is a bridge to the `.cursor-skills` of the workspace checkout, so it follows a
+release with no update step.

@@ -31,6 +31,12 @@ validation and probe notes in the linked topics below.
   say `cursor-agent`. Not a break: on 2026.10.01 both `~/.local/bin/agent` and
   `~/.local/bin/cursor-agent` are symlinks to one binary (ran `ls -la`, 2026-10-14). Rename at the
   next profile edit.
+- **This Mac, 2026-12-22 (observed)** — `cursor-agent` and `agent` point to
+  `~/.grok/bin/agent-host` (`grok 2.0.25`), so the CLI-name note above is old for this machine. This
+  CLI loads `lr` from the Claude plugin cache (`~/.claude/plugins/cache/lore-framework/lr/<v>`), not
+  from `~/.cursor`. The desktop app has its own cache in `~/.cursor/plugins/cache`, which only its
+  UI updates (it stayed at v48 after the v49 release; `workstation-keeper` was asked). Session logs:
+  [engine-session-log-formats.md](engine-session-log-formats.md).
 - **Plugin refresh** — `scripts/cursor-refresh-plugin` (git pull + VERSION diff + fresh-session
   reminder), then new `cursor-agent --plugin-dir` session; no hot-reload.
 - **Mid-session fallback** — when plugin skills are unavailable, file-driven execution via

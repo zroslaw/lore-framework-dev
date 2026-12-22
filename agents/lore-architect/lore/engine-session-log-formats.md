@@ -1,6 +1,26 @@
+---
+lore: 1
+type: topic
+summary: "Where each engine keeps session logs and which environment variable gives the native session id; Cursor CLI that reports as grok writes under ~/.grok."
+parent: lore-context.md
+---
+
 # Engine Session-Log Formats (empirical, 2026-07-14)
 
 Ground-truth findings from building `scripts/session-takeover` (`takeover-feature.md`). Useful for any future session-introspection work: takeover, harness assertions, benchmarks, transcript-backed state recovery. The Cursor findings below fed the v26 Cursor takeover conversion, shipped and pushed as `lore-framework` main commit `ce90f9a` (on top of `3909129` "Release v26: Cursor takeover conversion"), tagged `lr--v1.26.0`.
+
+## Session id environment variables (probed 2026-12-22)
+
+Use the variable before a log search.
+
+| Engine | Variable | Equals | Grade |
+|---|---|---|---|
+| Claude Code | `CLAUDE_CODE_SESSION_ID` | native log stem | ran |
+| Codex CLI 0.179.0 | `CODEX_THREAD_ID` | rollout session id | ran |
+| Cursor CLI | `CURSOR_CONVERSATION_ID` | `session_id` of the JSON output, the same after `--resume` | ran |
+| Antigravity | `ANTIGRAVITY_CONVERSATION_ID` | known from engine detection | not probed |
+
+Probe method: one headless run prints the variable; compare it with the id that the engine reports.
 
 ## Codex (`~/.codex/`)
 
@@ -22,6 +42,11 @@ Ground-truth findings from building `scripts/session-takeover` (`takeover-featur
 - Earlier location/format notes (encoded-cwd slug rules, sessionId resolution mechanisms, and why the framework avoids *archiving* this format) live in `jsonl-session-files-investigation.md`.
 
 ## Cursor (`~/.cursor/`)
+
+**Cursor CLI as `grok` (observed on this Mac, 2026-12-22).** The CLI reports `grok 2.0.25` and writes
+transcripts to `~/.grok/agent-host/projects/<p>/agent-transcripts/<id>/<id>.jsonl`.
+`session-takeover` searches only `~/.cursor`, so it does not see these sessions. The paths below are
+the earlier layout.
 
 ### Discovery — `~/.cursor/chats/`
 

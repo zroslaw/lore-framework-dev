@@ -209,6 +209,7 @@ New module/mode for development & SDLC automation; first feature is bug-finding 
 - ~~**No lifecycle-harness scenario for takeover**~~ — **done (2026-07-14):** `tests/lifecycle/test_takeover.py` (Cursor direct path, haiku).
 - **Takeover lifecycle gaps** — bare `/lr:takeover` list-and-ask flow; boot-from-digest step 3; interrupted-session fixture on haiku. Unit coverage exists for interrupted + same-name parallel batches.
 - **IDE-only Cursor transcript parity** — CLI-heavy validation (364/364 JSONL match); IDE-only workflows not separately verified. See `takeover-feature.md` Known Gaps.
+- **Cursor CLI sessions under `~/.grok` are not found (found 2026-12-22, not fixed in v49)** — the Cursor CLI on this Mac reports as `grok` and writes transcripts to `~/.grok/agent-host/projects/`; `session-takeover` searches only `~/.cursor`, so takeover, the UUID log lookup and usage statistics miss these sessions. See `engine-session-log-formats.md`.
 - **Discovery lists evaluator sessions run in project dirs** — the temp-dir filter (`--all` to include) hides lifecycle/quality fixtures, but evaluator sessions executed *in project dirs* still appear in the Claude list. Cosmetic; fix opportunistically.
 
 ### Call-It-a-Day — Suspend & Resume Unfinished Sessions (parked 2026-06-05)

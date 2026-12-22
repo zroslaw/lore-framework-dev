@@ -30,6 +30,9 @@ codex plugin add   lr@lore-framework       # re-reads live marketplace.json, ins
 `cache/.../lr/<new-version>/`, re-enabling it. After a v19 update the cache held only `1.19.0` (old
 `1.18.0` gone), `VERSION`=19, `docs/engines/` present, `config.toml` kept `enabled = true`.
 
+**2026-12-22 (v49):** the marketplace source is now the workspace checkout, and
+`codex plugin add lr@lore-framework` installed the new version.
+
 ## Verify after
 
 `codex plugin list | grep lr@lore-framework` → `installed, enabled  <new-version>`, and spot-check
