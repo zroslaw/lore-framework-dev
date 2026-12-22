@@ -1,6 +1,6 @@
 ---
 description: Lore agents dedicated to lore framework development
-version: "48"
+version: "49"
 repos:
   - git@github.com:zroslaw/lore-framework.git
 ---
