@@ -276,13 +276,13 @@ class FindByUuidTests(unittest.TestCase):
         self.assertEqual(conf, "verified")
         self.assertEqual(os.path.realpath(path), os.path.realpath(target))
 
-    def test_heuristic_fallback_when_no_match(self):
+    def test_no_fallback_to_another_session_when_no_match(self):
         projects = os.path.join(self.tmp, "claude-projects")
         claude_projects_session(projects, "sess-A", "UUID-AAA-111")
         mod = load_mod(CLAUDE_PROJECTS=projects)
         path, conf = mod.find_native_log_by_uuid("UUID-NOT-PRESENT", "claude")
-        self.assertEqual(conf, "heuristic")
-        self.assertTrue(path.endswith(".jsonl"))
+        self.assertIsNone(path)
+        self.assertIsNone(conf)
 
     def test_no_candidates_returns_none(self):
         projects = os.path.join(self.tmp, "empty-projects")
@@ -393,6 +393,14 @@ class CliArchiveVerbTests(unittest.TestCase):
         )
         self.assertEqual(ok.returncode, 0, ok.stderr)
         self.assertIn("rollout-", ok.stdout)
+        # no match -> no path, exit 1, never another session's log
+        miss = subprocess.run(
+            [sys.executable, SCRIPT, "--find-by-uuid", "UUID-NOPE",
+             "--engine", "codex"],
+            capture_output=True, text=True, env=env,
+        )
+        self.assertEqual(miss.returncode, 1)
+        self.assertEqual(miss.stdout, "")
         # missing engine -> error exit
         bad = subprocess.run(
             [sys.executable, SCRIPT, "--find-by-uuid", "X"],

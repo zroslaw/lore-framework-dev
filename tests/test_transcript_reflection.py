@@ -254,9 +254,9 @@ class VerifiedResolverTests(unittest.TestCase):
         )
         self.assertNotEqual(bad.returncode, 0)
         self.assertEqual(bad.stdout, "")
-        self.assertIn("verified resolution is required", bad.stderr)
+        self.assertIn("no fallback", bad.stderr)
 
-    def test_permissive_resolver_keeps_heuristic_fallback(self):
+    def test_resolver_without_flag_never_falls_back(self):
         codex_home = os.path.join(self.tmp, "codex")
         codex_sessions_log(codex_home, "session-one", "lr-transcript-good")
         env = {**os.environ, "CODEX_HOME": codex_home}
@@ -264,9 +264,9 @@ class VerifiedResolverTests(unittest.TestCase):
             [sys.executable, SCRIPT, "--find-by-uuid", "lr-transcript-missing", "--engine", "codex"],
             text=True, capture_output=True, env=env,
         )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn("rollout-", proc.stdout)
-        self.assertIn("falling back", proc.stderr)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(proc.stdout, "")
+        self.assertIn("no fallback", proc.stderr)
 
     def test_marker_is_found_in_native_tool_arguments_for_all_engines(self):
         marker = "lr-transcript-literal-marker"
