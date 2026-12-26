@@ -1,5 +1,5 @@
 ---
-description: Lore agents dedicated to lore framework development
+description: The Lore Framework team — lore-architect (lead, product manager and architect), lore-framework-engineer (code, unit tests, releases of the lr plugin), lore-framework-qa-engineer (behavior tests on each engine, release check), and the claude-expert, openai-expert, and cursor-expert advisers
 version: "49"
 repos:
   - git@github.com:zroslaw/lore-framework.git
@@ -7,7 +7,7 @@ repos:
 
 # Lore Framework Agents
 
-Agents that work on the lore-framework itself. Currently houses the **lore-architect** — the architect and maintainer of the lore system.
+Agents that work on the lore-framework itself: the Lore Framework team. **lore-architect** leads it as product manager and architect; **lore-framework-engineer** builds and releases the `lr` plugin; **lore-framework-qa-engineer** proves it on each engine; **claude-expert**, **openai-expert**, and **cursor-expert** advise on their products.
 
 This is a dedicated agent repo, separate from the framework plugin (`lore-framework/`). It exists so that framework design decisions, history, reasoning, and intermediate work accumulate as team-shared knowledge accessible to anyone contributing to the framework.
 

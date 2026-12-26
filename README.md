@@ -10,7 +10,9 @@ and release evidence.
 
 ## What Is Here
 
-- [`agents/lore-architect/`](agents/lore-architect/) — the lore agent that maintains framework design context.
+- [`agents/lore-architect/`](agents/lore-architect/) — the lore agent that maintains framework design context and leads the Lore Framework team.
+- [`agents/lore-framework-engineer/`](agents/lore-framework-engineer/) — the engineer: plugin code, unit tests, and releases.
+- [`agents/lore-framework-qa-engineer/`](agents/lore-framework-qa-engineer/) — the QA engineer: behavior tests on each engine and the release check.
 - [`lore-repo.md`](lore-repo.md) — lore workspace metadata for this agent repo.
 - [`tests/`](tests/) — deterministic tests, real-engine lifecycle tests, keeper lifecycle tests, and quality benchmarks.
 
