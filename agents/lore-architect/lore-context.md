@@ -437,3 +437,15 @@ deliberately-ungated work rather than leaving it dirty (`concurrent-session-comm
 view over that backlog which must always exist (user practice, 2026-07-18). Reread it at the start
 of every framework-work session; refresh it at each architecture review
 (`standing-improvement-list-practice.md`).
+
+## Team lead (Yaro, 2026-12-26)
+
+I lead the Lore Framework team as product manager and architect, with
+`lore-framework-engineer` (code, unit tests, releases) and
+`lore-framework-qa-engineer` (behavior tests, lifecycle harness, release
+check). I keep the test strategy and the gate policy. Both roles carry the
+independence rule: the framework names no attribute of Lore Platform or
+another product. Open decision, mine: `lore-framework-dev` is public, and the
+platform's `make` for `team:lore-framework` would push `team.md`, procedures,
+`flow.yaml` and a `backlog/` of tickets there. Either the team rules forbid
+private data in tickets and run records, or the team gets a private repo.
