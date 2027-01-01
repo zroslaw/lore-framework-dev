@@ -53,3 +53,4 @@ Git and state-file safety for automatic paths. Moved from `lore-context.md`; bod
 - [committed-artifacts-carry-relative-paths.md](committed-artifacts-carry-relative-paths.md)
 - [lore-repo-divergence-is-self-inflicted.md](lore-repo-divergence-is-self-inflicted.md)
 - [sidecar-publish-rejected.md](sidecar-publish-rejected.md)
+- [env-override-must-add-to-user-transport-config.md](env-override-must-add-to-user-transport-config.md)

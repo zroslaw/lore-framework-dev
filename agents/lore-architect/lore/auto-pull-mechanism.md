@@ -38,7 +38,7 @@ v14 corrected the hang-prevention model. v13 had said "with a short timeout (60s
   - `GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=10'` (SSH only) — BatchMode turns unknown-host-key / passphrase prompts into immediate failure; ConnectTimeout bounds the connect.
   - (optional, HTTPS) `-c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15` BEFORE the `pull` subcommand — aborts a stalled transfer; the backstop already covers it.
 
-HTTPS was already safe since v13 (`GIT_TERMINAL_PROMPT=0` + backstop); v14's `GIT_SSH_COMMAND` is SSH-only and additive. The same hardening went into the workspace clone/pull script (`scripts/workspace-pull`, then named `workspace-sync`), but as a **persistent script it uses the env-var route** (no Bash-tool timeout available) — see `portable-shell-in-framework-docs.md`.
+HTTPS was already safe since v13 (`GIT_TERMINAL_PROMPT=0` + backstop); v14's `GIT_SSH_COMMAND` is SSH-only, but it is not additive: it replaces the user's configured SSH command (defect through v49, see [the rule](env-override-must-add-to-user-transport-config.md)). The same hardening went into the workspace clone/pull script (`scripts/workspace-pull`, then named `workspace-sync`), but as a **persistent script it uses the env-var route** (no Bash-tool timeout available) — see `portable-shell-in-framework-docs.md`.
 
 The v14 fix validated `shared-procedure-doc-pattern.md`: the change lived in ONE doc (`auto-pull.md`); `agent-boot`/`attach`/`process-merge` just point at it — a single edit site fixed every caller.
 

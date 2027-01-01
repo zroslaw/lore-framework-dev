@@ -445,7 +445,15 @@ I lead the Lore Framework team as product manager and architect, with
 `lore-framework-qa-engineer` (behavior tests, lifecycle harness, release
 check). I keep the test strategy and the gate policy. Both roles carry the
 independence rule: the framework names no attribute of Lore Platform or
-another product. Open decision, mine: `lore-framework-dev` is public, and the
+another product.
+
+**Route for a small defect** (it worked on 2027-01-01): verify the fact in the
+source; write a short design and a backlog item; start
+`lore-framework-engineer` as a `general-purpose` subagent that boots itself,
+works in worktrees, and pushes only fix branches (no `VERSION`, tag, or merge);
+then review the diff, run the new tests, and do one live check. The engineer
+needed about five minutes. The release is a separate step after the QA release
+check. Open decision, mine: `lore-framework-dev` is public, and the
 platform's `make` for `team:lore-framework` would push `team.md`, procedures,
 `flow.yaml` and a `backlog/` of tickets there. Either the team rules forbid
 private data in tickets and run records, or the team gets a private repo.

@@ -37,6 +37,13 @@ capture would change how the system feels more than anything else here.
 
 ---
 
+## P1. Framework git calls replace the configured SSH command — fix on `fix/ssh-command`, needs release check (v50)
+
+Boot auto-pull fails for a user with `core.sshCommand` (deploy keys, wrapper), and the session starts
+from old Lore. Detail: backlog § Workspace & Environment.
+
+---
+
 ## A0. Lore sync hardening (v46) — DESIGN UNFINISHED, PAUSED — updated 2026-09-13
 
 **Top of the list.** Latest decision: `workdir/v46-session-worktree-decision.md`, which supersedes

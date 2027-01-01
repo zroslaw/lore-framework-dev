@@ -369,6 +369,22 @@ See `spawn-teammate-feature.md` for full beta graduation question list.
 
 ## Workspace & Environment
 
+### Framework git calls replace the configured SSH command (P1, found 2027-01-01, v49)
+
+`lr_core/common.py` `network_env()` sets `GIT_SSH_COMMAND` to plain `ssh`, so it replaces a
+configured `core.sshCommand`, `GIT_SSH_COMMAND`, or `GIT_SSH`. `scripts/workspace-pull`,
+`install-cursor-plugin` and `cursor-refresh-plugin` keep `GIT_SSH_COMMAND` but replace
+`core.sshCommand` and `GIT_SSH`. Effect: a user with deploy keys or a wrapper gets
+`Could not read from remote repository` on boot, and the session starts from old Lore, while a
+plain `git fetch` works. **Repair decision:** resolve per repo in git's order (environment, then
+`core.sshCommand`, then `GIT_SSH`); append `BatchMode`/`ConnectTimeout` only when the program is
+`ssh`; leave a wrapper or other client unchanged (the subprocess time limit bounds a hang).
+**Status (2027-01-01):** built and reviewed (approved for the release check). Branches
+`fix/ssh-command`: `lore-framework` `334724b`, `lore-framework-dev` `fdd4468` (tests). Open: release
+check by `lore-framework-qa-engineer`, then release as v50 (cache-affecting). No date: nothing starts
+the release check by itself. Accepted limit: a wrapper gets no `BatchMode`, so a script run by hand
+can wait on its prompt.
+
 ### Shared workspace skills in `.agents/skills` — postponed (2026-09-08; updated 2026-12-07)
 
 User decision: revisit later; exclude from the current `lr:check` implementation scope.
