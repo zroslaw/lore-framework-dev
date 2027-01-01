@@ -1,7 +1,7 @@
 ---
 lore: 1
 type: topic
-summary: "Unit tests that depend on git config must isolate it; probe alias naming; test_lrb baseline failures of 2027-01-01."
+summary: "Unit tests that depend on git config must isolate it; give a probe alias its own name."
 parent: lore-context.md
 ---
 
@@ -13,10 +13,5 @@ parent: lore-context.md
 - A git alias cannot override a built-in command. Give a probe alias its own
   name.
 
-## Baseline on 2027-01-01
-
-3 tests in `test_lrb` (Keeper install and one-shot tests) failed on the
-untouched `main` on a Linux machine. Compare with `main` before you blame a
-change for these failures.
-
-Related: [the SSH command rule](remote-git-ssh-command.md).
+Related: [the SSH command rule](remote-git-ssh-command.md),
+[tests independent of date and platform](date-and-platform-independent-tests.md).

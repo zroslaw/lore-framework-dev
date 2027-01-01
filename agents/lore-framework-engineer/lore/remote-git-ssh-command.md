@@ -1,7 +1,7 @@
 ---
 lore: 1
 type: topic
-summary: "How remote git calls keep the user's SSH command: two homes of one rule, resolution order, open limits, release state."
+summary: "How remote git calls keep the user's SSH command: two homes of one rule, resolution order, open limits, backlog, v50 release record."
 parent: lore-context.md
 ---
 
@@ -29,13 +29,37 @@ is `ssh` or `ssh.exe`.
 
 ## Open limits
 
-- A wrapper gets no `BatchMode`.
-- Submodules inherit the command of the parent.
+These are also in `release-notes/50.md` of `lore-framework`.
 
-## State on 2027-01-01
+- A wrapper, a different client, or a `GIT_SSH` program gets no `BatchMode`
+  or `ConnectTimeout`.
+- Submodules get the parent's command only when the framework adds its options
+  (an `ssh` program, or a command from the environment). A wrapper in the
+  parent's local config does not reach them. Plain `git pull` is the same.
+- Clone: a `core.sshCommand` from `includeIf "gitdir:..."` is not seen before
+  the repo exists. `workspace-pull` uses plain `ssh`, and the clone can fail
+  (v49 too).
+- The upstream version check of `/lr:check` (`plugin_scan`) calls
+  `network_env()` with no repo, so it reads the current directory.
 
-The fix is on branch `fix/ssh-command`. It is not merged or released. Check
-the repo before you rely on this state.
+## Backlog
+
+`lore-architect` keeps the backlog. Items from this work: the `includeIf`
+clone case; the `plugin_scan` call with no repo; and no unit tests for the
+`workspace-sync` fetch and push, or for the `workspace-pull` phase 0 pull,
+through a wrapper.
+
+## Release state
+
+The rule is released in v50 (2027-01-01): `lore-framework` `main` and tag
+`lr--v1.50.0` at `e58b10f`; `lore-framework-dev` `main` after the version
+stamp at `317a41e`. The release check passed on `63ca5f9` (Linux), and the
+code review passed. Did not run: the lifecycle suite, TriLens, the quality
+benchmark, macOS, Windows, and bash 3.2. The release did not include a plugin
+install or update.
+
+A v49 framework cannot pull its own release where the remote needs
+`core.sshCommand`. Plain `git pull --ff-only` works there.
 
 Tests of this rule read git config: see
 [unit tests and git config](git-config-test-isolation.md).
