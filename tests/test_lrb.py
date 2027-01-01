@@ -88,7 +88,7 @@ class LrbTestCase(unittest.TestCase):
                   "STUB_CURSOR_FAIL", "STUB_CURSOR_SLEEP_SECONDS"):
             os.environ.pop(k, None)
 
-    NEVER_SCHEDULE = "0 0 1 1 *"  # Jan 1 00:00 — effectively never due during a test run
+    NEVER_SCHEDULE = "0 0 31 2 *"  # 31 February: valid fields, never due on any date
 
     @staticmethod
     def this_minute_cron():
@@ -1452,7 +1452,12 @@ class TestCliSubprocess(LrbTestCase):
         r = self.run_lrb("install")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(os.path.exists(os.path.join(self.home, "lrb.py")))
-        self.assertTrue(os.path.exists(os.path.join(self.launchagents, "com.lore-beings.keeper.plist")))
+        plist = os.path.join(self.launchagents, "com.lore-beings.keeper.plist")
+        if sys.platform == "darwin":
+            self.assertTrue(os.path.exists(plist))
+        else:  # launchd is macOS-only: install says so and writes no plist
+            self.assertFalse(os.path.exists(plist))
+            self.assertIn("launchd install is macOS-only", r.stdout)
         if real_before is None:
             self.assertFalse(os.path.exists(real_launchagents))
         else:
