@@ -243,8 +243,8 @@ Shared-lore publication is a separate unshipped direction
 
 `lore-framework/VERSION` is the single source of truth — **establish the current version from the
 repo at the start of any framework-work session, never from this file**: `cat VERSION`,
-`git log --oneline -5`, `git tag --list 'lr--v1.4*'`, then confirm the tag is at HEAD. Last known
-here: **v49** (`lr--v1.49.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
+`git log --oneline -5`, `git tag --list 'lr--v*' --sort=v:refname`, then confirm the tag is at HEAD. Last known
+here: **v50** (`lr--v1.50.0`) — *last known*, not *current*; a fast-moving scalar in a slow-moving
 summary is a stale read waiting to happen, on disk or in a loaded context
 (`lore-context-shape-discipline.md`). Each agent repo stamps the version in its
 `lore-repo.md`, and five version-bearing plugin manifests mirror `1.<VERSION>.0` (a `/lr:check`
@@ -447,13 +447,11 @@ check). I keep the test strategy and the gate policy. Both roles carry the
 independence rule: the framework names no attribute of Lore Platform or
 another product.
 
-**Route for a small defect** (it worked on 2027-01-01): verify the fact in the
-source; write a short design and a backlog item; start
-`lore-framework-engineer` as a `general-purpose` subagent that boots itself,
-works in worktrees, and pushes only fix branches (no `VERSION`, tag, or merge);
-then review the diff, run the new tests, and do one live check. The engineer
-needed about five minutes. The release is a separate step after the QA release
-check. Open decision, mine: `lore-framework-dev` is public, and the
+**Release route** (worked for v50): the engineer builds the full candidate on `release/v<N>`
+worktree branches; QA checks that exact tree; then only the release notes change before merge and
+tag. A small defect starts with fix branches only. See `team-release-route.md`.
+
+Open decision, mine: `lore-framework-dev` is public, and the
 platform's `make` for `team:lore-framework` would push `team.md`, procedures,
 `flow.yaml` and a `backlog/` of tickets there. Either the team rules forbid
 private data in tickets and run records, or the team gets a private repo.

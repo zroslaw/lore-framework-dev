@@ -37,10 +37,11 @@ capture would change how the system feels more than anything else here.
 
 ---
 
-## P1. Framework git calls replace the configured SSH command — fix on `fix/ssh-command`, needs release check (v50)
+## P1. Framework git calls replace the configured SSH command — ✅ done 2027-01-01, v50 (`e58b10f`)
 
-Boot auto-pull fails for a user with `core.sshCommand` (deploy keys, wrapper), and the session starts
-from old Lore. Detail: backlog § Workspace & Environment.
+Delete on the next refresh. Open minor gaps (low priority): backlog § Workspace & Environment,
+"Configured SSH command: minor gaps after v50". The plugin install on the machines is a separate
+step that the platform product manager plans.
 
 ---
 

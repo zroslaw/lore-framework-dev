@@ -104,6 +104,7 @@ The essential rules live below (moved here from `lore-context.md`); each rule's 
 
 - [a-gate-cannot-be-a-model-self-report.md](a-gate-cannot-be-a-model-self-report.md)
 - [a-gate-that-died-is-not-a-gate.md](a-gate-that-died-is-not-a-gate.md)
+- [team-release-route.md](team-release-route.md)
 - [gate-waiver-is-a-record.md](gate-waiver-is-a-record.md)
 - [blast-radius-audit-when-a-gate-is-waived.md](blast-radius-audit-when-a-gate-is-waived.md)
 - [post-convergence-edits-need-their-own-gate.md](post-convergence-edits-need-their-own-gate.md)
