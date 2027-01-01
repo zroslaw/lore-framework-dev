@@ -1,6 +1,6 @@
 ---
 description: The Lore Framework team — lore-architect (lead, product manager and architect), lore-framework-engineer (code, unit tests, releases of the lr plugin), lore-framework-qa-engineer (behavior tests on each engine, release check), and the claude-expert, openai-expert, and cursor-expert advisers
-version: "49"
+version: "50"
 repos:
   - git@github.com:zroslaw/lore-framework.git
 ---
